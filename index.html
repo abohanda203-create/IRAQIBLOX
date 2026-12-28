@@ -20,7 +20,6 @@
       --danger: #ef4444;
       --warning: #f59e0b;
       --radius: 16px;
-      --radius-sm: 10px;
       --shadow: 0 10px 30px rgba(0,0,0,0.45);
     }
 
@@ -36,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* Announcement Bar */
     .announce-bar {
       background: linear-gradient(90deg, var(--accent-2), #0ea5e9);
       color: #fff;
@@ -46,7 +44,6 @@
       padding: 8px 14px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -122,10 +119,8 @@
       border-radius: 99px;
     }
 
-    /* Container */
     .container { max-width: 960px; margin: 0 auto; padding: 14px; }
 
-    /* Banner Carousel */
     .carousel-wrap {
       position: relative;
       border-radius: var(--radius);
@@ -210,11 +205,7 @@
     }
     .dot.active { width: 22px; background: var(--accent); }
 
-    /* Search */
-    .search-box {
-      position: relative;
-      margin-bottom: 14px;
-    }
+    .search-box { position: relative; margin-bottom: 14px; }
     .search-box input {
       width: 100%;
       padding: 12px 42px 12px 14px;
@@ -235,7 +226,6 @@
       pointer-events: none;
     }
 
-    /* Map Tabs */
     .tabs-scroll {
       display: flex;
       gap: 8px;
@@ -267,7 +257,6 @@
       color: #fff;
     }
 
-    /* Section Headers */
     .map-section { margin-bottom: 26px; }
     .section-head {
       display: flex;
@@ -298,7 +287,6 @@
     .section-icon img { width: 100%; height: 100%; object-fit: cover; }
     .section-count { font-size: 12px; color: var(--muted); font-weight: 700; }
 
-    /* Strict 2-Column Square Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -324,11 +312,7 @@
       overflow: hidden;
       background: linear-gradient(135deg, #1b243b, #0f1628);
     }
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; }
     .rarity-badge {
       position: absolute;
       top: 8px;
@@ -392,7 +376,6 @@
       place-items: center;
     }
 
-    /* Footer */
     footer {
       margin-top: 30px;
       border-top: 1px solid var(--border);
@@ -430,7 +413,20 @@
       border-radius: 99px;
     }
 
-    /* Modals & Drawers */
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(16,185,129,0.35);
+      color: #6ee7b7;
+      margin-top: 6px;
+    }
+
     .overlay {
       position: fixed;
       inset: 0;
@@ -476,7 +472,6 @@
       font-size: 16px;
     }
 
-    /* Drawer Cart */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -520,7 +515,6 @@
     }
     .cart-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Forms & Admin */
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
     .field input, .field select, .field textarea {
@@ -655,7 +649,6 @@
   </header>
 
   <main class="container">
-    <!-- Banner Carousel -->
     <div class="carousel-wrap" id="carouselWrap">
       <div class="carousel-track" id="carouselTrack"></div>
       <button class="carousel-btn prev" id="prevSlide">‹</button>
@@ -663,16 +656,12 @@
       <div class="carousel-dots" id="carouselDots"></div>
     </div>
 
-    <!-- Search -->
     <div class="search-box">
       <span class="search-icon">🔍</span>
       <input type="text" id="searchInput" placeholder="ابحث عن غرض، فاكهة، حيوان، أو باقة روبوكس..." />
     </div>
 
-    <!-- Map Tabs -->
     <div class="tabs-scroll" id="mapTabs"></div>
-
-    <!-- Sections Container -->
     <div id="sectionsContainer"></div>
   </main>
 
@@ -680,6 +669,7 @@
     <div class="footer-brand" id="footerBrand">IRAQI BLOX</div>
     <div class="social-row" id="socialRow"></div>
     <p class="footer-note">جميع الحقوق محفوظة © <span id="footerStoreName">IRAQI BLOX</span> — تسليم سريع وآمن داخل الماب</p>
+    <div class="sync-badge" id="syncBadge">⏳ جاري الاتصال بقاعدة البيانات...</div>
   </footer>
 
   <!-- Quick View Modal -->
@@ -759,8 +749,22 @@
 
   <div class="toast" id="toast"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAK7ISWI-yclOtSZswSlGMuBZkj0ybGnNQ",
+      authDomain: "iraqi-blox.firebaseapp.com",
+      projectId: "iraqi-blox",
+      storageBucket: "iraqi-blox.firebasestorage.app",
+      messagingSenderId: "1004445269933",
+      appId: "1:1004445269933:web:c14de43f9fe0910ce4ab24"
+    };
+
     const STORAGE_KEY = 'iraqi_blox_store_v2';
+    const CART_KEY = 'iraqi_blox_cart_v2';
+    const DOC_REF_PATH = ['store_data', 'main_store_v1'];
 
     const DEFAULT_STATE = {
       settings: {
@@ -797,38 +801,92 @@
         { id: 'p6', mapId: 'mm2', name: 'Chroma Darkbringer', priceUsd: 6, rarity: 'Godly', rarityColor: '#ec4899', delivery: 'Trade', emoji: '🔫', img: '', desc: 'سلاح Godly كروما تسليم داخل السيرفر.' },
         { id: 'p7', mapId: 'ps99', name: 'Huge Hell Rock', priceUsd: 5.5, rarity: 'Exclusive', rarityColor: '#f97316', delivery: 'Trade / Mail', emoji: '🔥', img: '', desc: 'حيوان Huge أصلي تسليم سريع.' },
         { id: 'p8', mapId: 'eggmap', name: 'البيضة الذهبية النادرة', priceUsd: 4, rarity: 'Rare', rarityColor: '#10b981', delivery: 'VIP Server', emoji: '🥚', img: '', desc: 'بيضة نادرة خاصة بماب سرقة البيض.' }
-      ],
-      cart: []
+      ]
     };
 
-    function loadState() {
+    function loadLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return {
-          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
-          ...parsed,
-          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
-        };
-      } catch (e) {
+        const p = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...p, settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) } };
+      } catch {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
+    function loadCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { return []; }
+    }
 
-    let state = loadState();
+    let state = loadLocal();
+    let cart = loadCart();
     let activeMap = 'all';
     let currentSlide = 0;
     let slideTimer = null;
     let adminTab = 'products';
     let editingProductId = null;
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        toast('⚠️ الذاكرة ممتلئة، استخدم رابط صورة بدل الرفع المباشر');
+    let db = null;
+    let storeDocRef = null;
+    const syncBadge = document.getElementById('syncBadge');
+
+    function setSyncStatus(text, isOk = true) {
+      if (!syncBadge) return;
+      syncBadge.textContent = text;
+      syncBadge.style.borderColor = isOk ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.45)';
+      syncBadge.style.color = isOk ? '#6ee7b7' : '#fcd34d';
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      storeDocRef = doc(db, DOC_REF_PATH[0], DOC_REF_PATH[1]);
+
+      onSnapshot(storeDocRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          state = {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+            ...data,
+            settings: { ...DEFAULT_STATE.settings, ...(data.settings || {}) }
+          };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+          renderAll();
+          if (document.getElementById('adminOverlay').classList.contains('open')) renderAdmin();
+          setSyncStatus('🟢 متصل بقاعدة البيانات (مزامنة فورية)');
+        } else {
+          setDoc(storeDocRef, state).then(() => {
+            setSyncStatus('🟢 تم إنشاء قاعدة البيانات بنجاح');
+          }).catch(() => {
+            setSyncStatus('⚠️ تأكد من قواعد Firestore (Rules)', false);
+          });
+        }
+      }, (err) => {
+        console.error('Firestore listen error:', err);
+        setSyncStatus('⚠️ وضع محلي (تأكد من تفعيل Firestore)', false);
+      });
+    } catch (e) {
+      console.error(e);
+      setSyncStatus('⚠️ وضع محلي (بدون اتصال)', false);
+    }
+
+    async function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      if (storeDocRef) {
+        try {
+          setSyncStatus('⏳ جاري الحفظ في السحابة...');
+          await setDoc(storeDocRef, state);
+          setSyncStatus('🟢 محفوظ ومتزامن لكل الزبائن');
+        } catch (err) {
+          console.error('Save error:', err);
+          toast('⚠️ تعذر الحفظ في Firebase — تحقق من حجم الصورة أو القواعد');
+          setSyncStatus('⚠️ تعذر المزامنة السحابية', false);
+        }
       }
+    }
+
+    function saveCart() {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
     }
 
     function formatPrice(usd) {
@@ -847,12 +905,11 @@
       el._t = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function openCart() { renderCart(); document.getElementById('cartOverlay').classList.add('open'); }
-    function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); }
+    window.openModal = (id) => document.getElementById(id).classList.add('open');
+    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+    window.openCart = () => { renderCart(); document.getElementById('cartOverlay').classList.add('open'); };
+    window.closeCart = () => document.getElementById('cartOverlay').classList.remove('open');
 
-    /* Secret 10-Click Admin Trigger */
     let tapCount = 0;
     let tapResetTimer = null;
     function registerSecretTap() {
@@ -861,7 +918,7 @@
       if (tapCount >= 10) {
         tapCount = 0;
         document.getElementById('pinInput').value = '';
-        openModal('pinOverlay');
+        window.openModal('pinOverlay');
         return;
       }
       tapResetTimer = setTimeout(() => { tapCount = 0; }, 3000);
@@ -869,18 +926,17 @@
     document.getElementById('headerBrand').addEventListener('click', registerSecretTap);
     document.getElementById('footerBrand').addEventListener('click', registerSecretTap);
 
-    function verifyPin() {
+    window.verifyPin = () => {
       const val = document.getElementById('pinInput').value.trim();
       if (val === String(state.settings.pin)) {
-        closeModal('pinOverlay');
-        openModal('adminOverlay');
+        window.closeModal('pinOverlay');
+        window.openModal('adminOverlay');
         renderAdmin();
       } else {
         toast('رمز خاطئ!');
       }
-    }
+    };
 
-    /* Render Storefront */
     function renderAll() {
       const s = state.settings;
       document.title = s.storeName + ' | متجر روبلوكس';
@@ -904,16 +960,14 @@
       }
 
       document.getElementById('currencyToggle').textContent = s.currency;
-      document.getElementById('cartCount').textContent = state.cart.reduce((a, c) => a + c.qty, 0);
+      document.getElementById('cartCount').textContent = cart.reduce((a, c) => a + c.qty, 0);
 
-      // Socials
       const socials = [];
       if (s.telegram) socials.push(`<a class="social-link" href="${s.telegram}" target="_blank">✈️ تيليجرام</a>`);
       if (s.discord) socials.push(`<a class="social-link" href="${s.discord}" target="_blank">💬 ديسكورد</a>`);
       if (s.whatsapp) socials.push(`<a class="social-link" href="https://wa.me/${s.whatsapp.replace(/\D/g,'')}" target="_blank">📱 واتساب</a>`);
       document.getElementById('socialRow').innerHTML = socials.join('');
 
-      // Payments
       document.getElementById('ckPayment').innerHTML = (s.payments || [])
         .map(p => `<option value="${p}">${p}</option>`).join('');
 
@@ -943,19 +997,18 @@
       dots.innerHTML = state.banners.map((_, i) =>
         `<span class="dot ${i === currentSlide ? 'active' : ''}" onclick="goSlide(${i})"></span>`
       ).join('');
-
       track.style.transform = `translateX(${currentSlide * 100}%)`;
     }
 
-    function goSlide(i) {
+    window.goSlide = (i) => {
       currentSlide = (i + state.banners.length) % state.banners.length;
       renderCarousel();
-    }
-    document.getElementById('prevSlide').onclick = () => goSlide(currentSlide - 1);
-    document.getElementById('nextSlide').onclick = () => goSlide(currentSlide + 1);
+    };
+    document.getElementById('prevSlide').onclick = () => window.goSlide(currentSlide - 1);
+    document.getElementById('nextSlide').onclick = () => window.goSlide(currentSlide + 1);
     function startCarousel() {
       clearInterval(slideTimer);
-      slideTimer = setInterval(() => { if (state.banners.length > 1) goSlide(currentSlide + 1); }, 4500);
+      slideTimer = setInterval(() => { if (state.banners.length > 1) window.goSlide(currentSlide + 1); }, 4500);
     }
     document.getElementById('carouselWrap').addEventListener('mouseenter', () => clearInterval(slideTimer));
     document.getElementById('carouselWrap').addEventListener('mouseleave', startCarousel);
@@ -971,19 +1024,13 @@
       el.innerHTML = allTab + tabs;
     }
 
-    function setMap(id) {
-      activeMap = id;
-      renderTabs();
-      renderSections();
-    }
+    window.setMap = (id) => { activeMap = id; renderTabs(); renderSections(); };
 
     function renderSections() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const container = document.getElementById('sectionsContainer');
       const mapsToShow = activeMap === 'all' ? state.maps : state.maps.filter(m => m.id === activeMap);
-
       let html = '';
-      let totalFound = 0;
 
       mapsToShow.forEach(m => {
         const items = state.products.filter(p =>
@@ -991,7 +1038,6 @@
           (!q || p.name.toLowerCase().includes(q) || (p.rarity || '').toLowerCase().includes(q) || m.name.toLowerCase().includes(q))
         );
         if (!items.length && (q || activeMap === 'all')) return;
-        totalFound += items.length;
 
         html += `
           <section class="map-section">
@@ -1010,10 +1056,7 @@
         `;
       });
 
-      if (!html) {
-        html = `<div class="empty-state">لا توجد نتائج مطابقة للبحث</div>`;
-      }
-      container.innerHTML = html;
+      container.innerHTML = html || `<div class="empty-state">لا توجد نتائج مطابقة للبحث</div>`;
     }
 
     function cardHTML(p) {
@@ -1035,7 +1078,7 @@
       `;
     }
 
-    function openQuickView(id) {
+    window.openQuickView = (id) => {
       const p = state.products.find(x => x.id === id);
       if (!p) return;
       const m = state.maps.find(x => x.id === p.mapId);
@@ -1052,40 +1095,39 @@
         <p style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">${p.desc || 'تسليم سريع وآمن داخل الماب.'}</p>
         <button class="btn btn-primary" onclick="addToCart('${p.id}'); closeModal('quickViewOverlay')">إضافة إلى السلة 🛒</button>
       `;
-      openModal('quickViewOverlay');
-    }
+      window.openModal('quickViewOverlay');
+    };
 
-    /* Cart */
-    function addToCart(id) {
+    window.addToCart = (id) => {
       const p = state.products.find(x => x.id === id);
       if (!p) return;
-      const existing = state.cart.find(c => c.id === id);
+      const existing = cart.find(c => c.id === id);
       if (existing) existing.qty++;
-      else state.cart.push({ id, qty: 1 });
-      saveState();
-      document.getElementById('cartCount').textContent = state.cart.reduce((a, c) => a + c.qty, 0);
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      document.getElementById('cartCount').textContent = cart.reduce((a, c) => a + c.qty, 0);
       toast('تمت الإضافة للسلة ✓');
-    }
+    };
 
-    function changeQty(id, delta) {
-      const item = state.cart.find(c => c.id === id);
+    window.changeQty = (id, delta) => {
+      const item = cart.find(c => c.id === id);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
-      saveState();
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveCart();
       renderCart();
-      document.getElementById('cartCount').textContent = state.cart.reduce((a, c) => a + c.qty, 0);
-    }
+      document.getElementById('cartCount').textContent = cart.reduce((a, c) => a + c.qty, 0);
+    };
 
     function renderCart() {
       const el = document.getElementById('cartItems');
-      if (!state.cart.length) {
+      if (!cart.length) {
         el.innerHTML = `<div class="empty-state">سلتك فارغة حالياً</div>`;
         document.getElementById('cartTotal').textContent = formatPrice(0);
         return;
       }
       let total = 0;
-      el.innerHTML = state.cart.map(c => {
+      el.innerHTML = cart.map(c => {
         const p = state.products.find(x => x.id === c.id);
         if (!p) return '';
         total += Number(p.priceUsd) * c.qty;
@@ -1107,15 +1149,15 @@
       document.getElementById('cartTotal').textContent = formatPrice(total);
     }
 
-    function submitOrder() {
-      if (!state.cart.length) return toast('السلة فارغة!');
+    window.submitOrder = () => {
+      if (!cart.length) return toast('السلة فارغة!');
       const user = document.getElementById('ckUser').value.trim();
       const contact = document.getElementById('ckContact').value.trim();
       const payment = document.getElementById('ckPayment').value;
       if (!user || !contact) return toast('يرجى إدخال يوزر روبلوكس ووسيلة التواصل');
 
       let total = 0;
-      const lines = state.cart.map(c => {
+      const lines = cart.map(c => {
         const p = state.products.find(x => x.id === c.id);
         if (!p) return '';
         total += p.priceUsd * c.qty;
@@ -1128,15 +1170,14 @@
         const num = state.settings.whatsapp.replace(/\D/g, '');
         window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
       }
-      state.cart = [];
-      saveState();
-      closeCart();
+      cart = [];
+      saveCart();
+      window.closeCart();
       renderAll();
       toast('تم تسجيل طلبك بنجاح! 🎉');
-    }
+    };
 
-    /* Image Upload Helper */
-    function readImageFile(input, targetInputId) {
+    window.readImageFile = (input, targetInputId) => {
       const file = input.files && input.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1145,9 +1186,8 @@
         toast('تم تحميل الصورة ✓');
       };
       reader.readAsDataURL(file);
-    }
+    };
 
-    /* Admin Dashboard */
     document.querySelectorAll('.admin-tab').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
@@ -1158,7 +1198,7 @@
       };
     });
 
-    function renderAdmin() {
+    window.renderAdmin = () => {
       const box = document.getElementById('adminContent');
       if (adminTab === 'products') {
         const editing = editingProductId ? state.products.find(p => p.id === editingProductId) : null;
@@ -1179,8 +1219,8 @@
               <div class="field"><label>الندرة (Rarity)</label><input id="pRarity" value="${editing ? editing.rarity : 'Mythical'}" placeholder="Mythical / Godly"></div>
               <div class="field"><label>إيموجي بديل</label><input id="pEmoji" value="${editing ? editing.emoji : '🎁'}"></div>
             </div>
-            <div class="field"><label>صورة المنتج (رابط أو رفع من الجهاز)</label>
-              <input id="pImg" value="${editing ? (editing.img || '') : ''}" placeholder="https://... أو ارفع من الأسفل">
+            <div class="field"><label>صورة المنتج (رابط أفضل للحفاظ على سرعة قاعدة البيانات)</label>
+              <input id="pImg" value="${editing ? (editing.img || '') : ''}" placeholder="https://... أو ارفع صورة صغيرة">
               <input type="file" accept="image/*" style="margin-top:6px;" onchange="readImageFile(this, 'pImg')">
             </div>
             <div class="field"><label>وصف مختصر</label><textarea id="pDesc" rows="2">${editing ? (editing.desc || '') : ''}</textarea></div>
@@ -1202,7 +1242,7 @@
                     </div>
                   </div>
                   <div style="display:flex; gap:6px;">
-                    <button class="btn btn-ghost btn-sm" onclick="editingProductId='${p.id}'; renderAdmin()">تعديل</button>
+                    <button class="btn btn-ghost btn-sm" onclick="window._setEdit('${p.id}')">تعديل</button>
                     <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">حذف</button>
                   </div>
                 </div>
@@ -1283,16 +1323,18 @@
             <div class="field"><label>رمز لوحة التحكم (PIN)</label><input id="sPin" value="${s.pin}"></div>
           </div>
           <div class="field"><label>طرق الدفع (افصل بينها بفاصلة ,)</label><input id="sPay" value="${(s.payments || []).join(', ')}"></div>
-          <button class="btn btn-success" style="margin-bottom:10px;" onclick="saveSettings()">حفظ جميع الإعدادات</button>
+          <button class="btn btn-success" style="margin-bottom:10px;" onclick="saveSettings()">حفظ جميع الإعدادات (ومزامنتها سحابياً)</button>
           <div class="row-2">
             <button class="btn btn-ghost" onclick="exportBackup()">⬇️ تصدير نسخة احتياطية</button>
             <label class="btn btn-ghost" style="text-align:center; cursor:pointer;">⬆️ استيراد نسخة<input type="file" accept=".json" hidden onchange="importBackup(this)"></label>
           </div>
         `;
       }
-    }
+    };
 
-    function saveProduct() {
+    window._setEdit = (id) => { editingProductId = id; window.renderAdmin(); };
+
+    window.saveProduct = async () => {
       const name = document.getElementById('pName').value.trim();
       const priceUsd = parseFloat(document.getElementById('pPrice').value);
       if (!name || isNaN(priceUsd)) return toast('أدخل الاسم والسعر بشكل صحيح');
@@ -1314,15 +1356,17 @@
       } else {
         state.products.unshift(data);
       }
-      saveState(); renderAll(); renderAdmin();
-      toast('تم حفظ المنتج ✓');
-    }
-    function deleteProduct(id) {
+      renderAll(); window.renderAdmin();
+      await saveState();
+      toast('تم حفظ ومزامنة المنتج ✓');
+    };
+    window.deleteProduct = async (id) => {
       state.products = state.products.filter(p => p.id !== id);
-      saveState(); renderAll(); renderAdmin();
-    }
+      renderAll(); window.renderAdmin();
+      await saveState();
+    };
 
-    function addBanner() {
+    window.addBanner = async () => {
       const title = document.getElementById('bTitle').value.trim();
       if (!title) return toast('أدخل عنوان الإعلان');
       state.banners.push({
@@ -1333,15 +1377,17 @@
         img: document.getElementById('bImg').value.trim(),
         bg: 'linear-gradient(135deg,#0891b2,#7c3aed)'
       });
-      saveState(); renderAll(); renderAdmin();
-      toast('تمت إضافة الإعلان ✓');
-    }
-    function deleteBanner(id) {
+      renderAll(); window.renderAdmin();
+      await saveState();
+      toast('تمت إضافة الإعلان ومزامنته ✓');
+    };
+    window.deleteBanner = async (id) => {
       state.banners = state.banners.filter(b => b.id !== id);
-      saveState(); renderAll(); renderAdmin();
-    }
+      renderAll(); window.renderAdmin();
+      await saveState();
+    };
 
-    function addMap() {
+    window.addMap = async () => {
       const name = document.getElementById('mName').value.trim();
       if (!name) return toast('أدخل اسم الماب');
       state.maps.push({
@@ -1351,15 +1397,17 @@
         img: document.getElementById('mImg').value.trim(),
         color: '#00e5ff'
       });
-      saveState(); renderAll(); renderAdmin();
-      toast('تمت إضافة الماب ✓');
-    }
-    function deleteMap(id) {
+      renderAll(); window.renderAdmin();
+      await saveState();
+      toast('تمت إضافة الماب ومزامنته ✓');
+    };
+    window.deleteMap = async (id) => {
       state.maps = state.maps.filter(m => m.id !== id);
-      saveState(); renderAll(); renderAdmin();
-    }
+      renderAll(); window.renderAdmin();
+      await saveState();
+    };
 
-    function saveSettings() {
+    window.saveSettings = async () => {
       state.settings.storeName = document.getElementById('sName').value.trim() || 'IRAQI BLOX';
       state.settings.rate = Number(document.getElementById('sRate').value) || 1500;
       state.settings.announcement = document.getElementById('sAnn').value.trim();
@@ -1369,37 +1417,38 @@
       state.settings.discord = document.getElementById('sDc').value.trim();
       state.settings.pin = document.getElementById('sPin').value.trim() || '1234';
       state.settings.payments = document.getElementById('sPay').value.split(',').map(x => x.trim()).filter(Boolean);
-      saveState(); renderAll();
-      toast('تم حفظ الإعدادات ✓');
-    }
+      renderAll();
+      await saveState();
+      toast('تم حفظ ومزامنة الإعدادات ✓');
+    };
 
-    function exportBackup() {
+    window.exportBackup = () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'iraqi-blox-backup.json';
       a.click();
-    }
-    function importBackup(input) {
+    };
+    window.importBackup = (input) => {
       const file = input.files && input.files[0];
       if (!file) return;
       const r = new FileReader();
-      r.onload = e => {
+      r.onload = async e => {
         try {
           state = JSON.parse(e.target.result);
-          saveState(); renderAll(); renderAdmin();
-          toast('تم استيراد النسخة الاحتياطية ✓');
+          renderAll(); window.renderAdmin();
+          await saveState();
+          toast('تم استيراد ومزامنة النسخة الاحتياطية ✓');
         } catch { toast('ملف غير صالح'); }
       };
       r.readAsText(file);
-    }
+    };
 
-    /* Events */
     document.getElementById('currencyToggle').onclick = () => {
       state.settings.currency = state.settings.currency === 'IQD' ? 'USD' : 'IQD';
-      saveState(); renderAll();
+      renderAll();
     };
-    document.getElementById('openCartBtn').onclick = openCart;
+    document.getElementById('openCartBtn').onclick = window.openCart;
     document.getElementById('searchInput').oninput = renderSections;
 
     renderAll();
