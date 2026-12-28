@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IRAQI BLOX | متجر روبلوكس الأول</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #131826;
+      --bg-card-hover: #1a2236;
+      --bg-modal: #0f1422;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(0,229,255,0.35);
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #00e5ff;
+      --accent-2: #8b5cf6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(139,92,246,0.14), transparent 38%),
+                  radial-gradient(circle at top left, rgba(0,229,255,0.10), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Announcement Bar */
+    .announce-bar {
+      background: linear-gradient(90deg, var(--accent-2), #0ea5e9);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 14px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11,14,23,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #0b0e17;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-name {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+    }
+    .brand-sub { font-size: 11px; color: var(--muted); display: block; margin-top: -2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-icon {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-icon:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .cart-badge {
+      background: var(--accent);
+      color: #0b0e17;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    /* Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+
+    /* Banner Carousel */
+    .carousel-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      margin-bottom: 16px;
+      aspect-ratio: 16 / 7;
+      max-height: 300px;
+      box-shadow: var(--shadow);
+    }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      background-size: cover;
+      background-position: center;
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,14,23,0.92), rgba(11,14,23,0.2));
+      z-index: 1;
+    }
+    .slide-content { position: relative; z-index: 2; max-width: 85%; }
+    .slide-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(0,229,255,0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .slide-title { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+    .slide-sub { font-size: 13px; color: #dbeafe; }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(11,14,23,0.65);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .carousel-btn.prev { right: 10px; }
+    .carousel-btn.next { left: 10px; }
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .dot.active { width: 22px; background: var(--accent); }
+
+    /* Search */
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Map Tabs */
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+    .map-tab {
+      flex-shrink: 0;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.2s;
+    }
+    .map-tab img { width: 20px; height: 20px; border-radius: 6px; object-fit: cover; }
+    .map-tab.active {
+      background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(139,92,246,0.22));
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Section Headers */
+    .map-section { margin-bottom: 26px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+    .section-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .section-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .section-count { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    /* Strict 2-Column Square Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .card-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1b243b, #0f1628);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .rarity-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      color: #fff;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .delivery-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(11,14,23,0.78);
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.3);
+    }
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .price { font-size: 14px; font-weight: 900; color: var(--accent); }
+    .btn-add-mini {
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #0b0e17;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      font-weight: 900;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+      background: rgba(11,14,23,0.7);
+      padding: 24px 14px 36px;
+      text-align: center;
+    }
+    .footer-brand {
+      font-size: 20px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .footer-note { font-size: 12px; color: var(--muted); }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      font-size: 12px;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 99px;
+    }
+
+    /* Modals & Drawers */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .modal.wide { max-width: 720px; }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 17px; font-weight: 900; }
+    .btn-close {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Drawer Cart */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.68);
+      z-index: 110;
+      display: none;
+      justify-content: flex-start;
+    }
+    .drawer-overlay.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 390px;
+      height: 100%;
+      background: var(--bg-modal);
+      border-left: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .cart-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: #1b243b;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .cart-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Forms & Admin */
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .btn-ghost { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+    .admin-tab {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-tab.active { background: var(--accent); color: #0b0e17; border-color: var(--accent); }
+    .admin-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      font-size: 13px;
+    }
+    .admin-list-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .admin-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #1b243b;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .admin-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 14px;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (min-width: 640px) {
+      .slide-title { font-size: 26px; }
+      .grid-2 { gap: 16px; }
+      .card-title { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="announceBar" class="announce-bar"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" id="headerBrand" title="IRAQI BLOX">
+        <div class="brand-logo" id="brandLogo">IB</div>
+        <div>
+          <span class="brand-name" id="headerStoreName">IRAQI BLOX</span>
+          <span class="brand-sub">أغراض المابات وروبوكس</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="currencyToggle">IQD</button>
+        <button class="btn-icon" id="openCartBtn">
+          🛒 السلة <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Banner Carousel -->
+    <div class="carousel-wrap" id="carouselWrap">
+      <div class="carousel-track" id="carouselTrack"></div>
+      <button class="carousel-btn prev" id="prevSlide">‹</button>
+      <button class="carousel-btn next" id="nextSlide">›</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن غرض، فاكهة، حيوان، أو باقة روبوكس..." />
+    </div>
+
+    <!-- Map Tabs -->
+    <div class="tabs-scroll" id="mapTabs"></div>
+
+    <!-- Sections Container -->
+    <div id="sectionsContainer"></div>
+  </main>
+
+  <footer>
+    <div class="footer-brand" id="footerBrand">IRAQI BLOX</div>
+    <div class="social-row" id="socialRow"></div>
+    <p class="footer-note">جميع الحقوق محفوظة © <span id="footerStoreName">IRAQI BLOX</span> — تسليم سريع وآمن داخل الماب</p>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="overlay" id="quickViewOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="qvTitle">تفاصيل الغرض</div>
+        <button class="btn-close" onclick="closeModal('quickViewOverlay')">✕</button>
+      </div>
+      <div id="qvBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-overlay" id="cartOverlay">
+    <div class="drawer">
+      <div class="modal-head">
+        <div class="modal-title">🛒 سلة المشتريات</div>
+        <button class="btn-close" onclick="closeCart()">✕</button>
+      </div>
+      <div id="cartItems" style="flex:1;"></div>
+      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:12px;">
+          <span>الإجمالي:</span>
+          <span id="cartTotal" style="color:var(--accent);">0</span>
+        </div>
+        <div id="checkoutForm">
+          <div class="field">
+            <label>يوزر روبلوكس (@username)</label>
+            <input id="ckUser" placeholder="مثال: Ahmed_IQ99" />
+          </div>
+          <div class="field">
+            <label>وسيلة التواصل (تيليجرام / ديسكورد / واتساب)</label>
+            <input id="ckContact" placeholder="@username أو رقم الهاتف" />
+          </div>
+          <div class="field">
+            <label>طريقة الدفع</label>
+            <select id="ckPayment"></select>
+          </div>
+          <button class="btn btn-primary" onclick="submitOrder()">تأكيد وإرسال الطلب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div class="overlay" id="pinOverlay">
+    <div class="modal" style="max-width:340px; text-align:center;">
+      <div class="modal-head">
+        <div class="modal-title">🔐 لوحة البائع</div>
+        <button class="btn-close" onclick="closeModal('pinOverlay')">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">أدخل الرمز السري للوصول إلى لوحة التحكم</p>
+      <div class="field">
+        <input type="password" id="pinInput" placeholder="••••" style="text-align:center; font-size:20px; letter-spacing:6px;" />
+      </div>
+      <button class="btn btn-primary" onclick="verifyPin()">دخول</button>
+    </div>
+  </div>
+
+  <!-- Full Admin Dashboard Modal -->
+  <div class="overlay" id="adminOverlay">
+    <div class="modal wide">
+      <div class="modal-head">
+        <div class="modal-title">⚙️ لوحة التحكم الكاملة — IRAQI BLOX</div>
+        <button class="btn-close" onclick="closeModal('adminOverlay')">✕</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="products">المنتجات</button>
+        <button class="admin-tab" data-tab="banners">الإعلانات</button>
+        <button class="admin-tab" data-tab="maps">المابات والأقسام</button>
+        <button class="admin-tab" data-tab="settings">إعدادات المتجر</button>
+      </div>
+      <div id="adminContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'iraqi_blox_store_v2';
+
+    const DEFAULT_STATE = {
+      settings: {
+        storeName: 'IRAQI BLOX',
+        announcement: '🔥 تسليم فوري داخل الماب | الدفع: زين كاش • آسيا حوالة • كي كارد',
+        logoImg: '',
+        rate: 1500,
+        currency: 'IQD',
+        pin: '1234',
+        telegram: '',
+        discord: '',
+        whatsapp: '',
+        payments: ['زين كاش (Zain Cash)', 'آسيا حوالة (AsiaHawala)', 'كي كارد (QiCard)']
+      },
+      maps: [
+        { id: 'robux', name: 'روبوكس (Robux)', icon: '💎', img: '', color: '#0ea5e9' },
+        { id: 'bloxfruits', name: 'بلوكس فروت', icon: '🍎', img: '', color: '#ef4444' },
+        { id: 'adoptme', name: 'أدوبت مي', icon: '🐾', img: '', color: '#f59e0b' },
+        { id: 'mm2', name: 'ميردر ميستري MM2', icon: '🔪', img: '', color: '#ec4899' },
+        { id: 'ps99', name: 'بيت سيميوليتر 99', icon: '🐶', img: '', color: '#8b5cf6' },
+        { id: 'eggmap', name: 'ماب سرقة البيض', icon: '🥚', img: '', color: '#10b981' }
+      ],
+      banners: [
+        { id: 'b1', tag: 'عرض حصري', title: 'أقوى فواكه بلوكس فروت بأرخص سعر', sub: 'تسليم تريد مباشر داخل السيرفر خلال دقائق', img: '', bg: 'linear-gradient(135deg,#1d4ed8,#7c3aed)' },
+        { id: 'b2', tag: 'روبوكس فوري', title: 'باقات روبوكس مضمونة وآمنة 100%', sub: 'متوفر عبر زين كاش وآسيا حوالة وكي كارد', img: '', bg: 'linear-gradient(135deg,#0891b2,#059669)' },
+        { id: 'b3', tag: 'ماب سرقة البيض', title: 'نوفر كل الأغراض والبيض النادر', sub: 'اطلب الآن واستلم داخل السيرفر الخاص', img: '', bg: 'linear-gradient(135deg,#9333ea,#db2777)' }
+      ],
+      products: [
+        { id: 'p1', mapId: 'robux', name: '400 Robux', priceUsd: 5, rarity: 'فوري', rarityColor: '#0ea5e9', delivery: 'Gift / Group', emoji: '💎', img: '', desc: 'شحن 400 روبوكس بشكل آمن وسريع.' },
+        { id: 'p2', mapId: 'robux', name: '800 Robux', priceUsd: 9.5, rarity: 'الأكثر طلباً', rarityColor: '#10b981', delivery: 'Gift / Group', emoji: '💰', img: '', desc: 'شحن 800 روبوكس مع ضمان كامل.' },
+        { id: 'p3', mapId: 'bloxfruits', name: 'Kitsune Fruit', priceUsd: 12, rarity: 'Mythical', rarityColor: '#ef4444', delivery: 'Trade', emoji: '🦊', img: '', desc: 'فاكهة كيتسوني الأسطورية تسليم تريد مباشر.' },
+        { id: 'p4', mapId: 'bloxfruits', name: 'Leopard Fruit', priceUsd: 7, rarity: 'Mythical', rarityColor: '#f59e0b', delivery: 'Trade', emoji: '🐆', img: '', desc: 'فاكهة ليوبارد تسليم فوري داخل السيرفر.' },
+        { id: 'p5', mapId: 'adoptme', name: 'Shadow Dragon FR', priceUsd: 18, rarity: 'Legendary', rarityColor: '#8b5cf6', delivery: 'Trade', emoji: '🐉', img: '', desc: 'تنين الظل Fly Ride نادر جداً.' },
+        { id: 'p6', mapId: 'mm2', name: 'Chroma Darkbringer', priceUsd: 6, rarity: 'Godly', rarityColor: '#ec4899', delivery: 'Trade', emoji: '🔫', img: '', desc: 'سلاح Godly كروما تسليم داخل السيرفر.' },
+        { id: 'p7', mapId: 'ps99', name: 'Huge Hell Rock', priceUsd: 5.5, rarity: 'Exclusive', rarityColor: '#f97316', delivery: 'Trade / Mail', emoji: '🔥', img: '', desc: 'حيوان Huge أصلي تسليم سريع.' },
+        { id: 'p8', mapId: 'eggmap', name: 'البيضة الذهبية النادرة', priceUsd: 4, rarity: 'Rare', rarityColor: '#10b981', delivery: 'VIP Server', emoji: '🥚', img: '', desc: 'بيضة نادرة خاصة بماب سرقة البيض.' }
+      ],
+      cart: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+    let activeMap = 'all';
+    let currentSlide = 0;
+    let slideTimer = null;
+    let adminTab = 'products';
+    let editingProductId = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        toast('⚠️ الذاكرة ممتلئة، استخدم رابط صورة بدل الرفع المباشر');
+      }
+    }
+
+    function formatPrice(usd) {
+      if (state.settings.currency === 'IQD') {
+        const iqd = Math.round(Number(usd) * Number(state.settings.rate || 1500));
+        return iqd.toLocaleString('en-US') + ' د.ع';
+      }
+      return '$' + Number(usd).toFixed(2);
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openCart() { renderCart(); document.getElementById('cartOverlay').classList.add('open'); }
+    function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); }
+
+    /* Secret 10-Click Admin Trigger */
+    let tapCount = 0;
+    let tapResetTimer = null;
+    function registerSecretTap() {
+      tapCount++;
+      clearTimeout(tapResetTimer);
+      if (tapCount >= 10) {
+        tapCount = 0;
+        document.getElementById('pinInput').value = '';
+        openModal('pinOverlay');
+        return;
+      }
+      tapResetTimer = setTimeout(() => { tapCount = 0; }, 3000);
+    }
+    document.getElementById('headerBrand').addEventListener('click', registerSecretTap);
+    document.getElementById('footerBrand').addEventListener('click', registerSecretTap);
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === String(state.settings.pin)) {
+        closeModal('pinOverlay');
+        openModal('adminOverlay');
+        renderAdmin();
+      } else {
+        toast('رمز خاطئ!');
+      }
+    }
+
+    /* Render Storefront */
+    function renderAll() {
+      const s = state.settings;
+      document.title = s.storeName + ' | متجر روبلوكس';
+      document.getElementById('headerStoreName').textContent = s.storeName;
+      document.getElementById('footerBrand').textContent = s.storeName;
+      document.getElementById('footerStoreName').textContent = s.storeName;
+
+      const announce = document.getElementById('announceBar');
+      if (s.announcement && s.announcement.trim()) {
+        announce.style.display = 'block';
+        announce.textContent = s.announcement;
+      } else {
+        announce.style.display = 'none';
+      }
+
+      const logoEl = document.getElementById('brandLogo');
+      if (s.logoImg) {
+        logoEl.innerHTML = `<img src="${s.logoImg}" alt="logo">`;
+      } else {
+        logoEl.textContent = (s.storeName || 'IB').slice(0, 2).toUpperCase();
+      }
+
+      document.getElementById('currencyToggle').textContent = s.currency;
+      document.getElementById('cartCount').textContent = state.cart.reduce((a, c) => a + c.qty, 0);
+
+      // Socials
+      const socials = [];
+      if (s.telegram) socials.push(`<a class="social-link" href="${s.telegram}" target="_blank">✈️ تيليجرام</a>`);
+      if (s.discord) socials.push(`<a class="social-link" href="${s.discord}" target="_blank">💬 ديسكورد</a>`);
+      if (s.whatsapp) socials.push(`<a class="social-link" href="https://wa.me/${s.whatsapp.replace(/\D/g,'')}" target="_blank">📱 واتساب</a>`);
+      document.getElementById('socialRow').innerHTML = socials.join('');
+
+      // Payments
+      document.getElementById('ckPayment').innerHTML = (s.payments || [])
+        .map(p => `<option value="${p}">${p}</option>`).join('');
+
+      renderCarousel();
+      renderTabs();
+      renderSections();
+    }
+
+    function renderCarousel() {
+      const wrap = document.getElementById('carouselWrap');
+      const track = document.getElementById('carouselTrack');
+      const dots = document.getElementById('carouselDots');
+      if (!state.banners.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      if (currentSlide >= state.banners.length) currentSlide = 0;
+
+      track.innerHTML = state.banners.map(b => `
+        <div class="slide" style="background:${b.img ? `url('${b.img}') center/cover no-repeat` : (b.bg || 'linear-gradient(135deg,#1d4ed8,#7c3aed)')}">
+          <div class="slide-content">
+            ${b.tag ? `<span class="slide-tag">${b.tag}</span>` : ''}
+            <div class="slide-title">${b.title}</div>
+            <div class="slide-sub">${b.sub || ''}</div>
+          </div>
+        </div>
+      `).join('');
+
+      dots.innerHTML = state.banners.map((_, i) =>
+        `<span class="dot ${i === currentSlide ? 'active' : ''}" onclick="goSlide(${i})"></span>`
+      ).join('');
+
+      track.style.transform = `translateX(${currentSlide * 100}%)`;
+    }
+
+    function goSlide(i) {
+      currentSlide = (i + state.banners.length) % state.banners.length;
+      renderCarousel();
+    }
+    document.getElementById('prevSlide').onclick = () => goSlide(currentSlide - 1);
+    document.getElementById('nextSlide').onclick = () => goSlide(currentSlide + 1);
+    function startCarousel() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => { if (state.banners.length > 1) goSlide(currentSlide + 1); }, 4500);
+    }
+    document.getElementById('carouselWrap').addEventListener('mouseenter', () => clearInterval(slideTimer));
+    document.getElementById('carouselWrap').addEventListener('mouseleave', startCarousel);
+
+    function renderTabs() {
+      const el = document.getElementById('mapTabs');
+      const allTab = `<button class="map-tab ${activeMap === 'all' ? 'active' : ''}" onclick="setMap('all')">🏠 الكل</button>`;
+      const tabs = state.maps.map(m => `
+        <button class="map-tab ${activeMap === m.id ? 'active' : ''}" onclick="setMap('${m.id}')">
+          ${m.img ? `<img src="${m.img}">` : (m.icon || '🎮')} ${m.name}
+        </button>
+      `).join('');
+      el.innerHTML = allTab + tabs;
+    }
+
+    function setMap(id) {
+      activeMap = id;
+      renderTabs();
+      renderSections();
+    }
+
+    function renderSections() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const container = document.getElementById('sectionsContainer');
+      const mapsToShow = activeMap === 'all' ? state.maps : state.maps.filter(m => m.id === activeMap);
+
+      let html = '';
+      let totalFound = 0;
+
+      mapsToShow.forEach(m => {
+        const items = state.products.filter(p =>
+          p.mapId === m.id &&
+          (!q || p.name.toLowerCase().includes(q) || (p.rarity || '').toLowerCase().includes(q) || m.name.toLowerCase().includes(q))
+        );
+        if (!items.length && (q || activeMap === 'all')) return;
+        totalFound += items.length;
+
+        html += `
+          <section class="map-section">
+            <div class="section-head">
+              <div class="section-title">
+                <div class="section-icon" style="border-color:${m.color || 'var(--border)'}">
+                  ${m.img ? `<img src="${m.img}">` : (m.icon || '🎮')}
+                </div>
+                <span>${m.name}</span>
+              </div>
+              <span class="section-count">${items.length} غرض</span>
+            </div>
+            ${items.length ? `<div class="grid-2">${items.map(p => cardHTML(p)).join('')}</div>`
+              : `<div class="empty-state">لا توجد أغراض في هذا القسم حالياً</div>`}
+          </section>
+        `;
+      });
+
+      if (!html) {
+        html = `<div class="empty-state">لا توجد نتائج مطابقة للبحث</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function cardHTML(p) {
+      return `
+        <div class="card" onclick="openQuickView('${p.id}')">
+          <div class="card-media">
+            ${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<span>${p.emoji || '🎁'}</span>`}
+            ${p.rarity ? `<span class="rarity-badge" style="background:${p.rarityColor || '#334155'}">${p.rarity}</span>` : ''}
+            ${p.delivery ? `<span class="delivery-badge">${p.delivery}</span>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-footer">
+              <span class="price">${formatPrice(p.priceUsd)}</span>
+              <button class="btn-add-mini" onclick="event.stopPropagation(); addToCart('${p.id}')">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openQuickView(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const m = state.maps.find(x => x.id === p.mapId);
+      document.getElementById('qvTitle').textContent = p.name;
+      document.getElementById('qvBody').innerHTML = `
+        <div class="card-media" style="border-radius:14px; margin-bottom:12px; max-height:260px;">
+          ${p.img ? `<img src="${p.img}">` : `<span style="font-size:70px;">${p.emoji || '🎁'}</span>`}
+          ${p.rarity ? `<span class="rarity-badge" style="background:${p.rarityColor || '#334155'}">${p.rarity}</span>` : ''}
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-size:13px; color:var(--muted);">${m ? m.name : ''} • ${p.delivery || 'Trade'}</span>
+          <span class="price" style="font-size:18px;">${formatPrice(p.priceUsd)}</span>
+        </div>
+        <p style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">${p.desc || 'تسليم سريع وآمن داخل الماب.'}</p>
+        <button class="btn btn-primary" onclick="addToCart('${p.id}'); closeModal('quickViewOverlay')">إضافة إلى السلة 🛒</button>
+      `;
+      openModal('quickViewOverlay');
+    }
+
+    /* Cart */
+    function addToCart(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const existing = state.cart.find(c => c.id === id);
+      if (existing) existing.qty++;
+      else state.cart.push({ id, qty: 1 });
+      saveState();
+      document.getElementById('cartCount').textContent = state.cart.reduce((a, c) => a + c.qty, 0);
+      toast('تمت الإضافة للسلة ✓');
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
+      saveState();
+      renderCart();
+      document.getElementById('cartCount').textContent = state.cart.reduce((a, c) => a + c.qty, 0);
+    }
+
+    function renderCart() {
+      const el = document.getElementById('cartItems');
+      if (!state.cart.length) {
+        el.innerHTML = `<div class="empty-state">سلتك فارغة حالياً</div>`;
+        document.getElementById('cartTotal').textContent = formatPrice(0);
+        return;
+      }
+      let total = 0;
+      el.innerHTML = state.cart.map(c => {
+        const p = state.products.find(x => x.id === c.id);
+        if (!p) return '';
+        total += Number(p.priceUsd) * c.qty;
+        return `
+          <div class="cart-item">
+            <div class="cart-thumb">${p.img ? `<img src="${p.img}">` : (p.emoji || '🎁')}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:13px; font-weight:800;">${p.name}</div>
+              <div style="font-size:12px; color:var(--accent);">${formatPrice(p.priceUsd * c.qty)}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button class="btn btn-ghost btn-sm" onclick="changeQty('${c.id}', -1)">-</button>
+              <span style="font-size:13px; font-weight:800;">${c.qty}</span>
+              <button class="btn btn-ghost btn-sm" onclick="changeQty('${c.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotal').textContent = formatPrice(total);
+    }
+
+    function submitOrder() {
+      if (!state.cart.length) return toast('السلة فارغة!');
+      const user = document.getElementById('ckUser').value.trim();
+      const contact = document.getElementById('ckContact').value.trim();
+      const payment = document.getElementById('ckPayment').value;
+      if (!user || !contact) return toast('يرجى إدخال يوزر روبلوكس ووسيلة التواصل');
+
+      let total = 0;
+      const lines = state.cart.map(c => {
+        const p = state.products.find(x => x.id === c.id);
+        if (!p) return '';
+        total += p.priceUsd * c.qty;
+        return `- ${p.name} × ${c.qty} (${formatPrice(p.priceUsd * c.qty)})`;
+      }).join('\n');
+
+      const msg = `طلب جديد من ${state.settings.storeName}:\n${lines}\nالإجمالي: ${formatPrice(total)}\nيوزر روبلوكس: ${user}\nالتواصل: ${contact}\nالدفع: ${payment}`;
+
+      if (state.settings.whatsapp) {
+        const num = state.settings.whatsapp.replace(/\D/g, '');
+        window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
+      }
+      state.cart = [];
+      saveState();
+      closeCart();
+      renderAll();
+      toast('تم تسجيل طلبك بنجاح! 🎉');
+    }
+
+    /* Image Upload Helper */
+    function readImageFile(input, targetInputId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById(targetInputId).value = e.target.result;
+        toast('تم تحميل الصورة ✓');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Admin Dashboard */
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        adminTab = btn.dataset.tab;
+        editingProductId = null;
+        renderAdmin();
+      };
+    });
+
+    function renderAdmin() {
+      const box = document.getElementById('adminContent');
+      if (adminTab === 'products') {
+        const editing = editingProductId ? state.products.find(p => p.id === editingProductId) : null;
+        box.innerHTML = `
+          <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:14px;">
+            <div style="font-weight:900; font-size:14px; margin-bottom:10px;">${editing ? 'تعديل منتج' : 'إضافة منتج جديد'}</div>
+            <div class="row-2">
+              <div class="field"><label>اسم الغرض / الباقة</label><input id="pName" value="${editing ? editing.name : ''}" placeholder="مثال: Kitsune Fruit"></div>
+              <div class="field"><label>القسم / الماب</label>
+                <select id="pMap">${state.maps.map(m => `<option value="${m.id}" ${editing && editing.mapId === m.id ? 'selected' : ''}>${m.name}</option>`).join('')}</select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>السعر بالدولار ($)</label><input id="pPrice" type="number" step="0.1" value="${editing ? editing.priceUsd : ''}" placeholder="5"></div>
+              <div class="field"><label>طريقة التسليم</label><input id="pDel" value="${editing ? editing.delivery : 'Trade'}" placeholder="Trade / Gift / VIP"></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>الندرة (Rarity)</label><input id="pRarity" value="${editing ? editing.rarity : 'Mythical'}" placeholder="Mythical / Godly"></div>
+              <div class="field"><label>إيموجي بديل</label><input id="pEmoji" value="${editing ? editing.emoji : '🎁'}"></div>
+            </div>
+            <div class="field"><label>صورة المنتج (رابط أو رفع من الجهاز)</label>
+              <input id="pImg" value="${editing ? (editing.img || '') : ''}" placeholder="https://... أو ارفع من الأسفل">
+              <input type="file" accept="image/*" style="margin-top:6px;" onchange="readImageFile(this, 'pImg')">
+            </div>
+            <div class="field"><label>وصف مختصر</label><textarea id="pDesc" rows="2">${editing ? (editing.desc || '') : ''}</textarea></div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" onclick="saveProduct()">${editing ? 'حفظ التعديل' : 'إضافة المنتج'}</button>
+              ${editing ? `<button class="btn btn-ghost" onclick="editingProductId=null; renderAdmin()">إلغاء</button>` : ''}
+            </div>
+          </div>
+          <div>
+            ${state.products.map(p => {
+              const m = state.maps.find(x => x.id === p.mapId);
+              return `
+                <div class="admin-list-item">
+                  <div class="admin-list-info">
+                    <div class="admin-thumb">${p.img ? `<img src="${p.img}">` : (p.emoji || '🎁')}</div>
+                    <div>
+                      <div style="font-weight:800;">${p.name}</div>
+                      <div style="font-size:11px; color:var(--muted);">${m ? m.name : ''} • $${p.priceUsd}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-ghost btn-sm" onclick="editingProductId='${p.id}'; renderAdmin()">تعديل</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">حذف</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (adminTab === 'banners') {
+        box.innerHTML = `
+          <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:14px;">
+            <div style="font-weight:900; font-size:14px; margin-bottom:10px;">إضافة بنر إعلاني</div>
+            <div class="row-2">
+              <div class="field"><label>شارة صغيرة</label><input id="bTag" placeholder="عرض خاص"></div>
+              <div class="field"><label>العنوان الرئيسي</label><input id="bTitle" placeholder="خصم 20% على بلوكس فروت"></div>
+            </div>
+            <div class="field"><label>وصف فرعي</label><input id="bSub" placeholder="تسليم فوري داخل السيرفر"></div>
+            <div class="field"><label>صورة البنر (رابط أو رفع من الجهاز)</label>
+              <input id="bImg" placeholder="https://...">
+              <input type="file" accept="image/*" style="margin-top:6px;" onchange="readImageFile(this, 'bImg')">
+            </div>
+            <button class="btn btn-primary" onclick="addBanner()">إضافة الإعلان</button>
+          </div>
+          ${state.banners.map(b => `
+            <div class="admin-list-item">
+              <div class="admin-list-info">
+                <div class="admin-thumb">${b.img ? `<img src="${b.img}">` : '🖼️'}</div>
+                <div>
+                  <div style="font-weight:800;">${b.title}</div>
+                  <div style="font-size:11px; color:var(--muted);">${b.tag || ''}</div>
+                </div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="deleteBanner('${b.id}')">حذف</button>
+            </div>
+          `).join('')}
+        `;
+      } else if (adminTab === 'maps') {
+        box.innerHTML = `
+          <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:14px;">
+            <div style="font-weight:900; font-size:14px; margin-bottom:10px;">إضافة قسم / ماب جديد</div>
+            <div class="row-2">
+              <div class="field"><label>اسم الماب</label><input id="mName" placeholder="مثال: بروكهيفن"></div>
+              <div class="field"><label>إيموجي</label><input id="mIcon" value="🎮"></div>
+            </div>
+            <div class="field"><label>صورة أيقونة الماب (اختياري)</label>
+              <input id="mImg" placeholder="https://...">
+              <input type="file" accept="image/*" style="margin-top:6px;" onchange="readImageFile(this, 'mImg')">
+            </div>
+            <button class="btn btn-primary" onclick="addMap()">إضافة الماب</button>
+          </div>
+          ${state.maps.map(m => `
+            <div class="admin-list-item">
+              <div class="admin-list-info">
+                <div class="admin-thumb">${m.img ? `<img src="${m.img}">` : (m.icon || '🎮')}</div>
+                <div style="font-weight:800;">${m.name}</div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="deleteMap('${m.id}')">حذف</button>
+            </div>
+          `).join('')}
+        `;
+      } else if (adminTab === 'settings') {
+        const s = state.settings;
+        box.innerHTML = `
+          <div class="row-2">
+            <div class="field"><label>اسم المتجر</label><input id="sName" value="${s.storeName}"></div>
+            <div class="field"><label>سعر الصرف (1$ = كم دينار؟)</label><input id="sRate" type="number" value="${s.rate}"></div>
+          </div>
+          <div class="field"><label>شريط التنبيهات العلوي</label><input id="sAnn" value="${s.announcement || ''}"></div>
+          <div class="field"><label>شعار المتجر (Logo)</label>
+            <input id="sLogo" value="${s.logoImg || ''}" placeholder="رابط الصورة أو ارفعها">
+            <input type="file" accept="image/*" style="margin-top:6px;" onchange="readImageFile(this, 'sLogo')">
+          </div>
+          <div class="row-2">
+            <div class="field"><label>رقم واتساب (مع مفتاح الدولة)</label><input id="sWa" value="${s.whatsapp || ''}" placeholder="9647700000000"></div>
+            <div class="field"><label>رابط تيليجرام</label><input id="sTg" value="${s.telegram || ''}" placeholder="https://t.me/..."></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>رابط ديسكورد</label><input id="sDc" value="${s.discord || ''}" placeholder="https://discord.gg/..."></div>
+            <div class="field"><label>رمز لوحة التحكم (PIN)</label><input id="sPin" value="${s.pin}"></div>
+          </div>
+          <div class="field"><label>طرق الدفع (افصل بينها بفاصلة ,)</label><input id="sPay" value="${(s.payments || []).join(', ')}"></div>
+          <button class="btn btn-success" style="margin-bottom:10px;" onclick="saveSettings()">حفظ جميع الإعدادات</button>
+          <div class="row-2">
+            <button class="btn btn-ghost" onclick="exportBackup()">⬇️ تصدير نسخة احتياطية</button>
+            <label class="btn btn-ghost" style="text-align:center; cursor:pointer;">⬆️ استيراد نسخة<input type="file" accept=".json" hidden onchange="importBackup(this)"></label>
+          </div>
+        `;
+      }
+    }
+
+    function saveProduct() {
+      const name = document.getElementById('pName').value.trim();
+      const priceUsd = parseFloat(document.getElementById('pPrice').value);
+      if (!name || isNaN(priceUsd)) return toast('أدخل الاسم والسعر بشكل صحيح');
+      const data = {
+        id: editingProductId || ('p' + Date.now()),
+        name,
+        mapId: document.getElementById('pMap').value,
+        priceUsd,
+        delivery: document.getElementById('pDel').value.trim() || 'Trade',
+        rarity: document.getElementById('pRarity').value.trim(),
+        rarityColor: '#8b5cf6',
+        emoji: document.getElementById('pEmoji').value.trim() || '🎁',
+        img: document.getElementById('pImg').value.trim(),
+        desc: document.getElementById('pDesc').value.trim()
+      };
+      if (editingProductId) {
+        state.products = state.products.map(p => p.id === editingProductId ? data : p);
+        editingProductId = null;
+      } else {
+        state.products.unshift(data);
+      }
+      saveState(); renderAll(); renderAdmin();
+      toast('تم حفظ المنتج ✓');
+    }
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState(); renderAll(); renderAdmin();
+    }
+
+    function addBanner() {
+      const title = document.getElementById('bTitle').value.trim();
+      if (!title) return toast('أدخل عنوان الإعلان');
+      state.banners.push({
+        id: 'b' + Date.now(),
+        tag: document.getElementById('bTag').value.trim(),
+        title,
+        sub: document.getElementById('bSub').value.trim(),
+        img: document.getElementById('bImg').value.trim(),
+        bg: 'linear-gradient(135deg,#0891b2,#7c3aed)'
+      });
+      saveState(); renderAll(); renderAdmin();
+      toast('تمت إضافة الإعلان ✓');
+    }
+    function deleteBanner(id) {
+      state.banners = state.banners.filter(b => b.id !== id);
+      saveState(); renderAll(); renderAdmin();
+    }
+
+    function addMap() {
+      const name = document.getElementById('mName').value.trim();
+      if (!name) return toast('أدخل اسم الماب');
+      state.maps.push({
+        id: 'm' + Date.now(),
+        name,
+        icon: document.getElementById('mIcon').value.trim() || '🎮',
+        img: document.getElementById('mImg').value.trim(),
+        color: '#00e5ff'
+      });
+      saveState(); renderAll(); renderAdmin();
+      toast('تمت إضافة الماب ✓');
+    }
+    function deleteMap(id) {
+      state.maps = state.maps.filter(m => m.id !== id);
+      saveState(); renderAll(); renderAdmin();
+    }
+
+    function saveSettings() {
+      state.settings.storeName = document.getElementById('sName').value.trim() || 'IRAQI BLOX';
+      state.settings.rate = Number(document.getElementById('sRate').value) || 1500;
+      state.settings.announcement = document.getElementById('sAnn').value.trim();
+      state.settings.logoImg = document.getElementById('sLogo').value.trim();
+      state.settings.whatsapp = document.getElementById('sWa').value.trim();
+      state.settings.telegram = document.getElementById('sTg').value.trim();
+      state.settings.discord = document.getElementById('sDc').value.trim();
+      state.settings.pin = document.getElementById('sPin').value.trim() || '1234';
+      state.settings.payments = document.getElementById('sPay').value.split(',').map(x => x.trim()).filter(Boolean);
+      saveState(); renderAll();
+      toast('تم حفظ الإعدادات ✓');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'iraqi-blox-backup.json';
+      a.click();
+    }
+    function importBackup(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          state = JSON.parse(e.target.result);
+          saveState(); renderAll(); renderAdmin();
+          toast('تم استيراد النسخة الاحتياطية ✓');
+        } catch { toast('ملف غير صالح'); }
+      };
+      r.readAsText(file);
+    }
+
+    /* Events */
+    document.getElementById('currencyToggle').onclick = () => {
+      state.settings.currency = state.settings.currency === 'IQD' ? 'USD' : 'IQD';
+      saveState(); renderAll();
+    };
+    document.getElementById('openCartBtn').onclick = openCart;
+    document.getElementById('searchInput').oninput = renderSections;
+
+    renderAll();
+    startCarousel();
+  </script>
+</body>
+</html>
