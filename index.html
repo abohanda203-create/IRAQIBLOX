@@ -19,6 +19,9 @@
       --success: #10b981;
       --danger: #ef4444;
       --warning: #f59e0b;
+      --discord: #5865F2;
+      --whatsapp: #25D366;
+      --tiktok: #000000;
       --radius: 16px;
       --shadow: 0 10px 30px rgba(0,0,0,0.45);
     }
@@ -95,28 +98,14 @@
     .brand-sub { font-size: 11px; color: var(--muted); display: block; margin-top: -2px; }
 
     .header-actions { display: flex; align-items: center; gap: 8px; }
-    .btn-icon {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.2s;
-    }
-    .btn-icon:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
-    .cart-badge {
-      background: var(--accent);
-      color: #0b0e17;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 1px 7px;
+    .currency-pill {
+      background: rgba(0,229,255,0.12);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      padding: 6px 12px;
       border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
     }
 
     .container { max-width: 960px; margin: 0 auto; padding: 14px; }
@@ -354,26 +343,35 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .qty-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+    .qty-badge.out { color: #fca5a5; }
+
     .card-footer {
       margin-top: auto;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      flex-direction: column;
+      gap: 7px;
     }
-    .price { font-size: 14px; font-weight: 900; color: var(--accent); }
-    .btn-add-mini {
+    .price { font-size: 15px; font-weight: 900; color: var(--accent); }
+    .btn-buy-card {
+      width: 100%;
       background: linear-gradient(135deg, var(--accent), #0ea5e9);
       color: #0b0e17;
       border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 12px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
+    }
+    .btn-buy-card:disabled {
+      background: #334155;
+      color: #94a3b8;
+      cursor: not-allowed;
     }
 
     footer {
@@ -472,48 +470,29 @@
       font-size: 16px;
     }
 
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.68);
-      z-index: 110;
-      display: none;
-      justify-content: flex-start;
-    }
-    .drawer-overlay.open { display: flex; }
-    .drawer {
-      width: 100%;
-      max-width: 390px;
-      height: 100%;
-      background: var(--bg-modal);
-      border-left: 1px solid var(--border);
-      padding: 16px;
+    .contact-stack {
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
+      gap: 9px;
+      margin-top: 10px;
     }
-    .cart-item {
+    .contact-btn {
       display: flex;
-      gap: 10px;
       align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 14px;
       border-radius: 12px;
-      padding: 8px;
-      margin-bottom: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
     }
-    .cart-thumb {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
-      background: #1b243b;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .cart-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .contact-btn.discord { background: var(--discord); }
+    .contact-btn.tiktok { background: var(--tiktok); border-color: rgba(255,255,255,0.28); }
+    .contact-btn.whatsapp { background: var(--whatsapp); color: #052e16; }
 
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
@@ -640,10 +619,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn-icon" id="currencyToggle">IQD</button>
-        <button class="btn-icon" id="openCartBtn">
-          🛒 السلة <span class="cart-badge" id="cartCount">0</span>
-        </button>
+        <span class="currency-pill">د.ع فقط</span>
       </div>
     </div>
   </header>
@@ -672,46 +648,14 @@
     <div class="sync-badge" id="syncBadge">⏳ جاري الاتصال بقاعدة البيانات...</div>
   </footer>
 
-  <!-- Quick View Modal -->
+  <!-- Quick View & Contact Modal -->
   <div class="overlay" id="quickViewOverlay">
     <div class="modal">
       <div class="modal-head">
-        <div class="modal-title" id="qvTitle">تفاصيل الغرض</div>
+        <div class="modal-title" id="qvTitle">تفاصيل الغرض والشراء</div>
         <button class="btn-close" onclick="closeModal('quickViewOverlay')">✕</button>
       </div>
       <div id="qvBody"></div>
-    </div>
-  </div>
-
-  <!-- Cart Drawer -->
-  <div class="drawer-overlay" id="cartOverlay">
-    <div class="drawer">
-      <div class="modal-head">
-        <div class="modal-title">🛒 سلة المشتريات</div>
-        <button class="btn-close" onclick="closeCart()">✕</button>
-      </div>
-      <div id="cartItems" style="flex:1;"></div>
-      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:10px;">
-        <div style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:12px;">
-          <span>الإجمالي:</span>
-          <span id="cartTotal" style="color:var(--accent);">0</span>
-        </div>
-        <div id="checkoutForm">
-          <div class="field">
-            <label>يوزر روبلوكس (@username)</label>
-            <input id="ckUser" placeholder="مثال: Ahmed_IQ99" />
-          </div>
-          <div class="field">
-            <label>وسيلة التواصل (تيليجرام / ديسكورد / واتساب)</label>
-            <input id="ckContact" placeholder="@username أو رقم الهاتف" />
-          </div>
-          <div class="field">
-            <label>طريقة الدفع</label>
-            <select id="ckPayment"></select>
-          </div>
-          <button class="btn btn-primary" onclick="submitOrder()">تأكيد وإرسال الطلب</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -763,19 +707,18 @@
     };
 
     const STORAGE_KEY = 'iraqi_blox_store_v2';
-    const CART_KEY = 'iraqi_blox_cart_v2';
     const DOC_REF_PATH = ['store_data', 'main_store_v1'];
 
     const DEFAULT_STATE = {
       settings: {
         storeName: 'IRAQI BLOX',
-        announcement: '🔥 تسليم فوري داخل الماب | الدفع: زين كاش • آسيا حوالة • كي كارد',
+        announcement: '🔥 تسليم فوري داخل الماب | للطلب تواصل عبر ديسكورد أو تيك توك أو واتساب',
         logoImg: '',
         rate: 1500,
-        currency: 'IQD',
         pin: '1234',
         telegram: '',
         discord: '',
+        tiktok: '',
         whatsapp: '',
         payments: ['زين كاش (Zain Cash)', 'آسيا حوالة (AsiaHawala)', 'كي كارد (QiCard)']
       },
@@ -793,14 +736,14 @@
         { id: 'b3', tag: 'ماب سرقة البيض', title: 'نوفر كل الأغراض والبيض النادر', sub: 'اطلب الآن واستلم داخل السيرفر الخاص', img: '', bg: 'linear-gradient(135deg,#9333ea,#db2777)' }
       ],
       products: [
-        { id: 'p1', mapId: 'robux', name: '400 Robux', priceUsd: 5, rarity: 'فوري', rarityColor: '#0ea5e9', delivery: 'Gift / Group', emoji: '💎', img: '', desc: 'شحن 400 روبوكس بشكل آمن وسريع.' },
-        { id: 'p2', mapId: 'robux', name: '800 Robux', priceUsd: 9.5, rarity: 'الأكثر طلباً', rarityColor: '#10b981', delivery: 'Gift / Group', emoji: '💰', img: '', desc: 'شحن 800 روبوكس مع ضمان كامل.' },
-        { id: 'p3', mapId: 'bloxfruits', name: 'Kitsune Fruit', priceUsd: 12, rarity: 'Mythical', rarityColor: '#ef4444', delivery: 'Trade', emoji: '🦊', img: '', desc: 'فاكهة كيتسوني الأسطورية تسليم تريد مباشر.' },
-        { id: 'p4', mapId: 'bloxfruits', name: 'Leopard Fruit', priceUsd: 7, rarity: 'Mythical', rarityColor: '#f59e0b', delivery: 'Trade', emoji: '🐆', img: '', desc: 'فاكهة ليوبارد تسليم فوري داخل السيرفر.' },
-        { id: 'p5', mapId: 'adoptme', name: 'Shadow Dragon FR', priceUsd: 18, rarity: 'Legendary', rarityColor: '#8b5cf6', delivery: 'Trade', emoji: '🐉', img: '', desc: 'تنين الظل Fly Ride نادر جداً.' },
-        { id: 'p6', mapId: 'mm2', name: 'Chroma Darkbringer', priceUsd: 6, rarity: 'Godly', rarityColor: '#ec4899', delivery: 'Trade', emoji: '🔫', img: '', desc: 'سلاح Godly كروما تسليم داخل السيرفر.' },
-        { id: 'p7', mapId: 'ps99', name: 'Huge Hell Rock', priceUsd: 5.5, rarity: 'Exclusive', rarityColor: '#f97316', delivery: 'Trade / Mail', emoji: '🔥', img: '', desc: 'حيوان Huge أصلي تسليم سريع.' },
-        { id: 'p8', mapId: 'eggmap', name: 'البيضة الذهبية النادرة', priceUsd: 4, rarity: 'Rare', rarityColor: '#10b981', delivery: 'VIP Server', emoji: '🥚', img: '', desc: 'بيضة نادرة خاصة بماب سرقة البيض.' }
+        { id: 'p1', mapId: 'robux', name: '400 Robux', priceIqd: 7500, qty: 10, rarity: 'فوري', rarityColor: '#0ea5e9', delivery: 'Gift / Group', emoji: '💎', img: '', desc: 'شحن 400 روبوكس بشكل آمن وسريع.' },
+        { id: 'p2', mapId: 'robux', name: '800 Robux', priceIqd: 14500, qty: 5, rarity: 'الأكثر طلباً', rarityColor: '#10b981', delivery: 'Gift / Group', emoji: '💰', img: '', desc: 'شحن 800 روبوكس مع ضمان كامل.' },
+        { id: 'p3', mapId: 'bloxfruits', name: 'Kitsune Fruit', priceIqd: 18000, qty: 2, rarity: 'Mythical', rarityColor: '#ef4444', delivery: 'Trade', emoji: '🦊', img: '', desc: 'فاكهة كيتسوني الأسطورية تسليم تريد مباشر.' },
+        { id: 'p4', mapId: 'bloxfruits', name: 'Leopard Fruit', priceIqd: 10500, qty: 4, rarity: 'Mythical', rarityColor: '#f59e0b', delivery: 'Trade', emoji: '🐆', img: '', desc: 'فاكهة ليوبارد تسليم فوري داخل السيرفر.' },
+        { id: 'p5', mapId: 'adoptme', name: 'Shadow Dragon FR', priceIqd: 27000, qty: 1, rarity: 'Legendary', rarityColor: '#8b5cf6', delivery: 'Trade', emoji: '🐉', img: '', desc: 'تنين الظل Fly Ride نادر جداً.' },
+        { id: 'p6', mapId: 'mm2', name: 'Chroma Darkbringer', priceIqd: 9000, qty: 3, rarity: 'Godly', rarityColor: '#ec4899', delivery: 'Trade', emoji: '🔫', img: '', desc: 'سلاح Godly كروما تسليم داخل السيرفر.' },
+        { id: 'p7', mapId: 'ps99', name: 'Huge Hell Rock', priceIqd: 8250, qty: 2, rarity: 'Exclusive', rarityColor: '#f97316', delivery: 'Trade / Mail', emoji: '🔥', img: '', desc: 'حيوان Huge أصلي تسليم سريع.' },
+        { id: 'p8', mapId: 'eggmap', name: 'البيضة الذهبية النادرة', priceIqd: 6000, qty: 6, rarity: 'Rare', rarityColor: '#10b981', delivery: 'VIP Server', emoji: '🥚', img: '', desc: 'بيضة نادرة خاصة بماب سرقة البيض.' }
       ]
     };
 
@@ -814,12 +757,8 @@
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
-    function loadCart() {
-      try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { return []; }
-    }
 
     let state = loadLocal();
-    let cart = loadCart();
     let activeMap = 'all';
     let currentSlide = 0;
     let slideTimer = null;
@@ -881,16 +820,23 @@
       }
     }
 
-    function saveCart() {
-      try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+    // قراءة السعر بالدينار العراقي فقط (ويدعم المنتجات القديمة المحفوظة بـ priceUsd)
+    function getPriceIqd(p) {
+      if (p.priceIqd !== undefined && p.priceIqd !== null && !isNaN(Number(p.priceIqd))) {
+        return Math.round(Number(p.priceIqd));
+      }
+      if (p.priceUsd !== undefined && p.priceUsd !== null && !isNaN(Number(p.priceUsd))) {
+        return Math.round(Number(p.priceUsd) * Number(state.settings.rate || 1500));
+      }
+      return 0;
     }
 
-    function formatPrice(usd) {
-      if (state.settings.currency === 'IQD') {
-        const iqd = Math.round(Number(usd) * Number(state.settings.rate || 1500));
-        return iqd.toLocaleString('en-US') + ' د.ع';
-      }
-      return '$' + Number(usd).toFixed(2);
+    function formatPrice(p) {
+      return getPriceIqd(p).toLocaleString('en-US') + ' د.ع';
+    }
+
+    function getProductQty(p) {
+      return (p.qty === undefined || p.qty === null || isNaN(Number(p.qty))) ? 1 : Number(p.qty);
     }
 
     function toast(msg) {
@@ -903,8 +849,6 @@
 
     window.openModal = (id) => document.getElementById(id).classList.add('open');
     window.closeModal = (id) => document.getElementById(id).classList.remove('open');
-    window.openCart = () => { renderCart(); document.getElementById('cartOverlay').classList.add('open'); };
-    window.closeCart = () => document.getElementById('cartOverlay').classList.remove('open');
 
     let tapCount = 0;
     let tapResetTimer = null;
@@ -955,17 +899,11 @@
         logoEl.textContent = (s.storeName || 'IB').slice(0, 2).toUpperCase();
       }
 
-      document.getElementById('currencyToggle').textContent = s.currency;
-      document.getElementById('cartCount').textContent = cart.reduce((a, c) => a + c.qty, 0);
-
       const socials = [];
-      if (s.telegram) socials.push(`<a class="social-link" href="${s.telegram}" target="_blank">✈️ تيليجرام</a>`);
       if (s.discord) socials.push(`<a class="social-link" href="${s.discord}" target="_blank">💬 ديسكورد</a>`);
+      if (s.tiktok) socials.push(`<a class="social-link" href="${s.tiktok}" target="_blank">🎵 تيك توك</a>`);
       if (s.whatsapp) socials.push(`<a class="social-link" href="https://wa.me/${s.whatsapp.replace(/\D/g,'')}" target="_blank">📱 واتساب</a>`);
       document.getElementById('socialRow').innerHTML = socials.join('');
-
-      document.getElementById('ckPayment').innerHTML = (s.payments || [])
-        .map(p => `<option value="${p}">${p}</option>`).join('');
 
       renderCarousel();
       renderTabs();
@@ -1056,6 +994,8 @@
     }
 
     function cardHTML(p) {
+      const qty = getProductQty(p);
+      const isOut = qty <= 0;
       return `
         <div class="card" onclick="openQuickView('${p.id}')">
           <div class="card-media">
@@ -1065,9 +1005,12 @@
           </div>
           <div class="card-body">
             <div class="card-title">${p.name}</div>
+            <div class="qty-badge ${isOut ? 'out' : ''}">${isOut ? 'نفذت الكمية' : `المتوفر: ${qty}`}</div>
             <div class="card-footer">
-              <span class="price">${formatPrice(p.priceUsd)}</span>
-              <button class="btn-add-mini" onclick="event.stopPropagation(); addToCart('${p.id}')">+</button>
+              <span class="price">${formatPrice(p)}</span>
+              <button class="btn-buy-card" ${isOut ? 'disabled' : ''} onclick="event.stopPropagation(); openQuickView('${p.id}')">
+                ${isOut ? 'غير متوفر' : 'شراء / تواصل'}
+              </button>
             </div>
           </div>
         </div>
@@ -1078,99 +1021,44 @@
       const p = state.products.find(x => x.id === id);
       if (!p) return;
       const m = state.maps.find(x => x.id === p.mapId);
+      const s = state.settings;
+      const qty = getProductQty(p);
+      const isOut = qty <= 0;
+      const msg = encodeURIComponent(`مرحباً، أريد شراء: ${p.name} (${m ? m.name : ''}) بسعر ${formatPrice(p)}`);
+
+      const buttons = [];
+      if (s.discord) {
+        buttons.push(`<a class="contact-btn discord" href="${s.discord}" target="_blank">💬 الشراء عبر ديسكورد</a>`);
+      }
+      if (s.tiktok) {
+        buttons.push(`<a class="contact-btn tiktok" href="${s.tiktok}" target="_blank">🎵 الشراء عبر تيك توك</a>`);
+      }
+      if (s.whatsapp) {
+        buttons.push(`<a class="contact-btn whatsapp" href="https://wa.me/${s.whatsapp.replace(/\D/g,'')}?text=${msg}" target="_blank">📱 الشراء عبر واتساب</a>`);
+      }
+
       document.getElementById('qvTitle').textContent = p.name;
       document.getElementById('qvBody').innerHTML = `
         <div class="card-media" style="border-radius:14px; margin-bottom:12px; max-height:260px;">
           ${p.img ? `<img src="${p.img}">` : `<span style="font-size:70px;">${p.emoji || '🎁'}</span>`}
           ${p.rarity ? `<span class="rarity-badge" style="background:${p.rarityColor || '#334155'}">${p.rarity}</span>` : ''}
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <span style="font-size:13px; color:var(--muted);">${m ? m.name : ''} • ${p.delivery || 'Trade'}</span>
-          <span class="price" style="font-size:18px;">${formatPrice(p.priceUsd)}</span>
+          <span class="price" style="font-size:18px;">${formatPrice(p)}</span>
         </div>
-        <p style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">${p.desc || 'تسليم سريع وآمن داخل الماب.'}</p>
-        <button class="btn btn-primary" onclick="addToCart('${p.id}'); closeModal('quickViewOverlay')">إضافة إلى السلة 🛒</button>
+        <div class="qty-badge ${isOut ? 'out' : ''}" style="font-size:13px; margin-bottom:10px;">
+          ${isOut ? '⚠️ نفذت الكمية حالياً' : `📦 الكمية المتوفرة: ${qty}`}
+        </div>
+        <p style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">${p.desc || 'تسليم سريع وآمن داخل الماب.'}</p>
+        ${isOut ? `<button class="btn btn-ghost" disabled>غير متوفر حالياً</button>` : `
+          <div style="font-size:12px; color:var(--muted); font-weight:700; margin-bottom:6px;">اختر طريقة التواصل لإتمام الشراء:</div>
+          <div class="contact-stack">
+            ${buttons.length ? buttons.join('') : `<div class="empty-state" style="padding:14px;">أضف روابط ديسكورد أو تيك توك أو واتساب من إعدادات لوحة التحكم</div>`}
+          </div>
+        `}
       `;
       window.openModal('quickViewOverlay');
-    };
-
-    window.addToCart = (id) => {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      const existing = cart.find(c => c.id === id);
-      if (existing) existing.qty++;
-      else cart.push({ id, qty: 1 });
-      saveCart();
-      document.getElementById('cartCount').textContent = cart.reduce((a, c) => a + c.qty, 0);
-      toast('تمت الإضافة للسلة ✓');
-    };
-
-    window.changeQty = (id, delta) => {
-      const item = cart.find(c => c.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
-      saveCart();
-      renderCart();
-      document.getElementById('cartCount').textContent = cart.reduce((a, c) => a + c.qty, 0);
-    };
-
-    function renderCart() {
-      const el = document.getElementById('cartItems');
-      if (!cart.length) {
-        el.innerHTML = `<div class="empty-state">سلتك فارغة حالياً</div>`;
-        document.getElementById('cartTotal').textContent = formatPrice(0);
-        return;
-      }
-      let total = 0;
-      el.innerHTML = cart.map(c => {
-        const p = state.products.find(x => x.id === c.id);
-        if (!p) return '';
-        total += Number(p.priceUsd) * c.qty;
-        return `
-          <div class="cart-item">
-            <div class="cart-thumb">${p.img ? `<img src="${p.img}">` : (p.emoji || '🎁')}</div>
-            <div style="flex:1; min-width:0;">
-              <div style="font-size:13px; font-weight:800;">${p.name}</div>
-              <div style="font-size:12px; color:var(--accent);">${formatPrice(p.priceUsd * c.qty)}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button class="btn btn-ghost btn-sm" onclick="changeQty('${c.id}', -1)">-</button>
-              <span style="font-size:13px; font-weight:800;">${c.qty}</span>
-              <button class="btn btn-ghost btn-sm" onclick="changeQty('${c.id}', 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('cartTotal').textContent = formatPrice(total);
-    }
-
-    window.submitOrder = () => {
-      if (!cart.length) return toast('السلة فارغة!');
-      const user = document.getElementById('ckUser').value.trim();
-      const contact = document.getElementById('ckContact').value.trim();
-      const payment = document.getElementById('ckPayment').value;
-      if (!user || !contact) return toast('يرجى إدخال يوزر روبلوكس ووسيلة التواصل');
-
-      let total = 0;
-      const lines = cart.map(c => {
-        const p = state.products.find(x => x.id === c.id);
-        if (!p) return '';
-        total += p.priceUsd * c.qty;
-        return `- ${p.name} × ${c.qty} (${formatPrice(p.priceUsd * c.qty)})`;
-      }).join('\n');
-
-      const msg = `طلب جديد من ${state.settings.storeName}:\n${lines}\nالإجمالي: ${formatPrice(total)}\nيوزر روبلوكس: ${user}\nالتواصل: ${contact}\nالدفع: ${payment}`;
-
-      if (state.settings.whatsapp) {
-        const num = state.settings.whatsapp.replace(/\D/g, '');
-        window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
-      }
-      cart = [];
-      saveCart();
-      window.closeCart();
-      renderAll();
-      toast('تم تسجيل طلبك بنجاح! 🎉');
     };
 
     window.readImageFile = (input, targetInputId) => {
@@ -1208,13 +1096,14 @@
               </div>
             </div>
             <div class="row-2">
-              <div class="field"><label>السعر بالدولار ($)</label><input id="pPrice" type="number" step="0.1" value="${editing ? editing.priceUsd : ''}" placeholder="5"></div>
-              <div class="field"><label>طريقة التسليم</label><input id="pDel" value="${editing ? editing.delivery : 'Trade'}" placeholder="Trade / Gift / VIP"></div>
+              <div class="field"><label>السعر بالدينار العراقي (د.ع)</label><input id="pPriceIqd" type="number" value="${editing ? getPriceIqd(editing) : ''}" placeholder="مثال: 5000"></div>
+              <div class="field"><label>الكمية المتوفرة</label><input id="pQty" type="number" min="0" value="${editing ? getProductQty(editing) : 1}" placeholder="مثال: 3"></div>
             </div>
             <div class="row-2">
+              <div class="field"><label>طريقة التسليم</label><input id="pDel" value="${editing ? editing.delivery : 'Trade'}" placeholder="Trade / Gift / VIP"></div>
               <div class="field"><label>الندرة (Rarity)</label><input id="pRarity" value="${editing ? editing.rarity : 'Mythical'}" placeholder="Mythical / Godly"></div>
-              <div class="field"><label>إيموجي بديل</label><input id="pEmoji" value="${editing ? editing.emoji : '🎁'}"></div>
             </div>
+            <div class="field"><label>إيموجي بديل</label><input id="pEmoji" value="${editing ? editing.emoji : '🎁'}"></div>
             <div class="field"><label>صورة المنتج (رابط أفضل للحفاظ على سرعة قاعدة البيانات)</label>
               <input id="pImg" value="${editing ? (editing.img || '') : ''}" placeholder="https://... أو ارفع صورة صغيرة">
               <input type="file" accept="image/*" style="margin-top:6px;" onchange="readImageFile(this, 'pImg')">
@@ -1228,16 +1117,19 @@
           <div>
             ${state.products.map(p => {
               const m = state.maps.find(x => x.id === p.mapId);
+              const q = getProductQty(p);
               return `
                 <div class="admin-list-item">
                   <div class="admin-list-info">
                     <div class="admin-thumb">${p.img ? `<img src="${p.img}">` : (p.emoji || '🎁')}</div>
                     <div>
                       <div style="font-weight:800;">${p.name}</div>
-                      <div style="font-size:11px; color:var(--muted);">${m ? m.name : ''} • $${p.priceUsd}</div>
+                      <div style="font-size:11px; color:var(--muted);">${m ? m.name : ''} • ${formatPrice(p)} • كمية: ${q}</div>
                     </div>
                   </div>
-                  <div style="display:flex; gap:6px;">
+                  <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                    <button class="btn btn-ghost btn-sm" onclick="window.adjustProductQty('${p.id}', 1)">+</button>
+                    <button class="btn btn-ghost btn-sm" onclick="window.adjustProductQty('${p.id}', -1)">-</button>
                     <button class="btn btn-ghost btn-sm" onclick="window._setEdit('${p.id}')">تعديل</button>
                     <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">حذف</button>
                   </div>
@@ -1303,7 +1195,7 @@
         box.innerHTML = `
           <div class="row-2">
             <div class="field"><label>اسم المتجر</label><input id="sName" value="${s.storeName}"></div>
-            <div class="field"><label>سعر الصرف (1$ = كم دينار؟)</label><input id="sRate" type="number" value="${s.rate}"></div>
+            <div class="field"><label>رمز لوحة التحكم (PIN)</label><input id="sPin" value="${s.pin}"></div>
           </div>
           <div class="field"><label>شريط التنبيهات العلوي</label><input id="sAnn" value="${s.announcement || ''}"></div>
           <div class="field"><label>شعار المتجر (Logo)</label>
@@ -1311,14 +1203,10 @@
             <input type="file" accept="image/*" style="margin-top:6px;" onchange="readImageFile(this, 'sLogo')">
           </div>
           <div class="row-2">
-            <div class="field"><label>رقم واتساب (مع مفتاح الدولة)</label><input id="sWa" value="${s.whatsapp || ''}" placeholder="9647700000000"></div>
-            <div class="field"><label>رابط تيليجرام</label><input id="sTg" value="${s.telegram || ''}" placeholder="https://t.me/..."></div>
-          </div>
-          <div class="row-2">
             <div class="field"><label>رابط ديسكورد</label><input id="sDc" value="${s.discord || ''}" placeholder="https://discord.gg/..."></div>
-            <div class="field"><label>رمز لوحة التحكم (PIN)</label><input id="sPin" value="${s.pin}"></div>
+            <div class="field"><label>رابط تيك توك</label><input id="sTt" value="${s.tiktok || ''}" placeholder="https://www.tiktok.com/@..."></div>
           </div>
-          <div class="field"><label>طرق الدفع (افصل بينها بفاصلة ,)</label><input id="sPay" value="${(s.payments || []).join(', ')}"></div>
+          <div class="field"><label>رقم واتساب (مع مفتاح الدولة بدون +)</label><input id="sWa" value="${s.whatsapp || ''}" placeholder="9647700000000"></div>
           <button class="btn btn-success" style="margin-bottom:10px;" onclick="saveSettings()">حفظ جميع الإعدادات (ومزامنتها سحابياً)</button>
           <div class="row-2">
             <button class="btn btn-ghost" onclick="exportBackup()">⬇️ تصدير نسخة احتياطية</button>
@@ -1330,15 +1218,25 @@
 
     window._setEdit = (id) => { editingProductId = id; window.renderAdmin(); };
 
+    window.adjustProductQty = async (id, delta) => {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.qty = Math.max(0, getProductQty(p) + delta);
+      renderAll(); window.renderAdmin();
+      await saveState();
+    };
+
     window.saveProduct = async () => {
       const name = document.getElementById('pName').value.trim();
-      const priceUsd = parseFloat(document.getElementById('pPrice').value);
-      if (!name || isNaN(priceUsd)) return toast('أدخل الاسم والسعر بشكل صحيح');
+      const priceIqd = parseInt(document.getElementById('pPriceIqd').value, 10);
+      const qtyVal = parseInt(document.getElementById('pQty').value, 10);
+      if (!name || isNaN(priceIqd)) return toast('أدخل الاسم والسعر بالدينار بشكل صحيح');
       const data = {
         id: editingProductId || ('p' + Date.now()),
         name,
         mapId: document.getElementById('pMap').value,
-        priceUsd,
+        priceIqd,
+        qty: isNaN(qtyVal) ? 1 : Math.max(0, qtyVal),
         delivery: document.getElementById('pDel').value.trim() || 'Trade',
         rarity: document.getElementById('pRarity').value.trim(),
         rarityColor: '#8b5cf6',
@@ -1405,14 +1303,12 @@
 
     window.saveSettings = async () => {
       state.settings.storeName = document.getElementById('sName').value.trim() || 'IRAQI BLOX';
-      state.settings.rate = Number(document.getElementById('sRate').value) || 1500;
       state.settings.announcement = document.getElementById('sAnn').value.trim();
       state.settings.logoImg = document.getElementById('sLogo').value.trim();
-      state.settings.whatsapp = document.getElementById('sWa').value.trim();
-      state.settings.telegram = document.getElementById('sTg').value.trim();
       state.settings.discord = document.getElementById('sDc').value.trim();
+      state.settings.tiktok = document.getElementById('sTt').value.trim();
+      state.settings.whatsapp = document.getElementById('sWa').value.trim();
       state.settings.pin = document.getElementById('sPin').value.trim() || '1234';
-      state.settings.payments = document.getElementById('sPay').value.split(',').map(x => x.trim()).filter(Boolean);
       renderAll();
       await saveState();
       toast('تم حفظ ومزامنة الإعدادات ✓');
@@ -1440,11 +1336,6 @@
       r.readAsText(file);
     };
 
-    document.getElementById('currencyToggle').onclick = () => {
-      state.settings.currency = state.settings.currency === 'IQD' ? 'USD' : 'IQD';
-      renderAll();
-    };
-    document.getElementById('openCartBtn').onclick = window.openCart;
     document.getElementById('searchInput').oninput = renderSections;
 
     renderAll();
