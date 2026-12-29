@@ -855,11 +855,7 @@
           if (document.getElementById('adminOverlay').classList.contains('open')) renderAdmin();
           setSyncStatus('🟢 متصل بقاعدة البيانات (مزامنة فورية)');
         } else {
-          setDoc(storeDocRef, state).then(() => {
-            setSyncStatus('🟢 تم إنشاء قاعدة البيانات بنجاح');
-          }).catch(() => {
-            setSyncStatus('⚠️ تأكد من قواعد Firestore (Rules)', false);
-          });
+          setSyncStatus('⚠️ قاعدة البيانات فارغة — اضغط حفظ من لوحة البائع', false);
         }
       }, (err) => {
         console.error('Firestore listen error:', err);
